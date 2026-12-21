@@ -238,8 +238,8 @@ def snowman(cx, base, s=1.18):
     tx, ty = hx + int(8 * s), hy - int(58 * s)
     rrect(tx, ty, tx + int(70 * s), ty + int(92 * s), int(6 * s), (255, 244, 190))
     rect(tx, ty, tx + int(70 * s), ty + int(17 * s), RED)
-    tw = text_w("47", 6)
-    text(tx + int(35 * s) - tw // 2, ty + int(28 * s), "47", 6, DARK)
+    tw = text_w("47", 7)
+    text(tx + int(35 * s) - tw // 2, ty + int(26 * s), "47", 7, DARK)
     # face: eyes toward the counter, hopeful brows
     ex = int(r3 * 0.34)
     circle(cx + ex - int(16 * s), y3 - int(12 * s), max(3, int(7 * s)), DARK)
@@ -254,10 +254,12 @@ def snowman(cx, base, s=1.18):
         dy = int(6 * s) - int(abs(dx) * 0.16 * s)
         circle(cx + int(dx * s) + int(8 * s), y3 + int(22 * s) + dy, max(2, int(3 * s)), DARK)
     ellipse(cx - int(r3 * 0.58), y3 + int(r3 * 0.28), int(13 * s), int(8 * s), PINK)
-    # melt drips: chin, raised arm, belly
-    ellipse(cx + int(16 * s), y3 + int(r3 * 1.0), int(6 * s), int(12 * s), WATER2)
+    # melt drips: chin, raised arm, belly — plus one sweat bead on the
+    # brow, so the waiting reads as effort, not just weather
+    ellipse(cx + int(16 * s), y3 + int(r3 * 1.02), int(7 * s), int(14 * s), WATER2)
     ellipse(hx - int(6 * s), hy + int(28 * s), int(5 * s), int(11 * s), WATER2)
     ellipse(cx - int(r1 * 0.42), y1 + int(r1 * 0.78), int(6 * s), int(13 * s), WATER2)
+    ellipse(cx - int(r3 * 0.55), y3 - int(r3 * 0.5), int(5 * s), int(9 * s), WATER2)
     return y3
 
 
